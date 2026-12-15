@@ -793,6 +793,414 @@
     }
 
     /* =========================
+       SAAS BILLING / PIX ASAAS LOCKOUT
+    ========================= */
+    .billing-locked-hide {
+      display: none !important;
+    }
+
+    .nav-menu.billing-locked-nav {
+      pointer-events: none;
+      opacity: 0.35;
+      user-select: none;
+    }
+
+    #saas-billing-notice-root {
+      margin-bottom: 24px;
+    }
+
+    #saas-billing-notice-root.hidden {
+      display: none;
+    }
+
+    .saas-billing-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(34, 22, 24, 0.08);
+      border: 2px solid var(--warning-border);
+    }
+
+    .saas-billing-card.is-locked {
+      border-color: #fca5a5;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .saas-billing-card.is-grace {
+      border-color: #fca5a5;
+    }
+
+    .saas-billing-header {
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      background: #fffbeb;
+    }
+
+    .saas-billing-card.is-locked .saas-billing-header,
+    .saas-billing-card.is-grace .saas-billing-header {
+      background: #fef2f2;
+      border-bottom-color: #fecaca;
+    }
+
+    .saas-billing-header-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .saas-billing-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .saas-billing-card.is-locked .saas-billing-icon,
+    .saas-billing-card.is-grace .saas-billing-icon {
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .saas-billing-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .saas-billing-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .saas-billing-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .saas-billing-card.is-locked .saas-billing-badge,
+    .saas-billing-card.is-grace .saas-billing-badge {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .saas-billing-message {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    .saas-billing-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .saas-billing-meta strong {
+      color: var(--ink);
+    }
+
+    .saas-billing-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .saas-billing-toggle-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .saas-billing-toggle-btn:hover {
+      background: #faf5f6;
+    }
+
+    .saas-billing-dev-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .saas-billing-body {
+      padding: 22px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .saas-billing-alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .saas-billing-alert.error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .saas-billing-alert.info {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .saas-billing-public-note {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .saas-billing-pix-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .saas-billing-qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .saas-billing-qr-box img {
+      width: 184px;
+      height: 184px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .saas-billing-qr-placeholder {
+      width: 184px;
+      height: 184px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px dashed var(--primary);
+      padding: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .saas-billing-qr-caption {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .saas-billing-pix-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .saas-billing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .saas-billing-textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--ink);
+      resize: none;
+    }
+
+    .saas-billing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .saas-billing-btn-pix {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(145, 84, 89, 0.25);
+    }
+
+    .saas-billing-btn-pix:hover {
+      opacity: 0.94;
+    }
+
+    .saas-billing-btn-pix:disabled,
+    .saas-billing-btn-check:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .saas-billing-btn-check {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: #150d0f;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .saas-billing-btn-link {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .saas-billing-btn-link:hover {
+      background: var(--bg);
+    }
+
+    .saas-billing-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .saas-billing-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+
+    .saas-billing-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .saas-billing-field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .saas-billing-footnote {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .saas-billing-pix-grid,
+      .saas-billing-form-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .saas-billing-header,
+      .saas-billing-body {
+        padding: 16px;
+      }
+    }
+
+    /* =========================
        RESPONSIVE & MOBILE-FIRST
     ========================= */
     @media (max-width: 768px) {
@@ -1129,7 +1537,7 @@
       <div class="logo-sub">Painel Gerencial</div>
     </div>
 
-    <nav class="nav-menu">
+    <nav id="admin-sidebar-nav" class="nav-menu billing-locked-nav">
       <button class="nav-btn active" data-tab="agendamentos" onclick="switchTab('agendamentos', this)">
         <span class="nav-icon">📅</span> <span>Agendamentos</span>
       </button>
@@ -1187,7 +1595,7 @@
         </p>
       </div>
 
-      <div class="top-actions">
+      <div id="top-actions-bar" class="top-actions billing-locked-hide">
         <button class="btn-secondary btn-block-action" onclick="irParaBloqueios()" title="Bloquear dias inteiros (folgas/feriados) ou horários específicos" style="border-color: #fca5a5; color: #991b1b; background: #fff1f2; font-weight:700;">
           ⛔ <span>Bloquear Dias/Horas</span>
         </button>
@@ -1200,6 +1608,10 @@
       </div>
     </div>
 
+    <!-- AVISO / BLOQUEIO MENSAL PIX ASAAS (DIA 28 + 2 DIAS DE PRAZO EXTRA) -->
+    <div id="saas-billing-notice-root"></div>
+
+    <div id="admin-panel-tabs-container" class="billing-locked-hide">
     <!-- KPI CARDS -->
     <div class="kpi-grid">
       <div class="kpi-card">
@@ -1495,6 +1907,7 @@
       </div>
 
     </div>
+    </div>
 
   </main>
 
@@ -1692,7 +2105,7 @@
       if (sessionStorage.getItem("MICHELLY_AUTH") === "true") {
         document.getElementById("loginOverlay").style.display = "none";
         updateRoleBadge();
-        loadData(true);
+        onAdminAuthenticated();
       } else {
         document.getElementById("loginOverlay").style.display = "flex";
         setTimeout(() => document.getElementById("loginPassword").focus(), 50);
@@ -1722,7 +2135,7 @@
           Notification.requestPermission();
         }
 
-        loadData(true);
+        onAdminAuthenticated();
         return;
       }
 
@@ -1747,7 +2160,7 @@
           Notification.requestPermission();
         }
 
-        loadData(true);
+        onAdminAuthenticated();
       } else {
         document.getElementById("loginError").style.display = "block";
         document.getElementById("loginPassword").focus();
@@ -1786,12 +2199,13 @@
         Notification.requestPermission();
       }
 
-      loadData(true);
+      onAdminAuthenticated();
     }
 
     function logout() {
       sessionStorage.removeItem("MICHELLY_AUTH");
       sessionStorage.removeItem("IS_DEV");
+      onAdminLogout();
       document.getElementById("loginOverlay").style.display = "flex";
       document.getElementById("loginPassword").value = "";
     }
@@ -2526,15 +2940,493 @@
     }
 
     /* =========================================================
+       COBRANÇA MENSAL PIX ASAAS (DIA 28 + 2 DIAS DE PRAZO EXTRA)
+       Padrão fail-closed: bloqueado até o Asaas confirmar o pagamento.
+    ========================================================= */
+    const SAAS_BILLING_API_BASE = "https://alansm-booking-api-production.alanpkmorais.workers.dev";
+    const SALAO_MICHELLY_DEFAULT_LOCKED_STATUS = {
+      ok: true,
+      tenantId: "salao-michelly",
+      tenantName: "Salão Michelly",
+      planId: "salao-michelly-mensal",
+      planName: "Booking System + Landing Page",
+      amountMinor: 20000,
+      amountFormatted: "R$ 200,00",
+      billingDay: 28,
+      noticeStartDay: 25,
+      graceDays: 2,
+      cycle: {
+        cycleMonth: "2026-11",
+        cycleLabel: "11/2026",
+        dueDate: "2026-11-28",
+        dueDateBr: "28/11/2026",
+        graceEndsDate: "2026-11-30",
+        graceEndsDateBr: "30/11/2026",
+        lockDate: "2026-12-01",
+        lockDateBr: "01/12/2026",
+        phase: "locked",
+        showNotice: true,
+        locked: true,
+        paid: false,
+        daysUntilDue: 0,
+        graceDaysRemaining: 0,
+        headline: "Painel bloqueado · Mensalidade de 28/11/2026 em aberto",
+        message: "O acesso ao painel administrativo e ao site de agendamentos está bloqueado por pendência na mensalidade (vencimento 28/11/2026). Efetue o pagamento via Pix automático (Asaas) abaixo para liberar o painel e o site imediatamente em segundos. Nenhum dado da agenda foi perdido."
+      },
+      asaas: {
+        enabled: true,
+        environment: "production",
+        subscriptionId: "",
+        hasCpfCnpj: false,
+        cpfCnpjMasked: "",
+        payerName: "Salão Michelly",
+        pendingPayment: null
+      }
+    };
+
+    const michellyBillingState = {
+      status: SALAO_MICHELLY_DEFAULT_LOCKED_STATUS,
+      expanded: true,
+      isChecking: false,
+      isGenerating: false,
+      errorMessage: "",
+      infoMessage: "",
+      copiedPix: false,
+      payerName: "Salão Michelly",
+      cpfCnpj: "",
+      mobilePhone: "",
+      pollTimer: null,
+      pollIntervalMs: 0,
+      devBypassLock: false,
+      dataLoaded: false,
+      workerReachable: false
+    };
+
+    function escapeBillingHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isBillingEffectivelyLocked() {
+      const lockedByCycle = Boolean(michellyBillingState.status?.cycle?.locked);
+      const isDev = sessionStorage.getItem("IS_DEV") === "true";
+      return lockedByCycle && !(isDev && michellyBillingState.devBypassLock);
+    }
+
+    function setAdminLockState(locked) {
+      const tabsWrap = document.getElementById("admin-panel-tabs-container");
+      const topActions = document.getElementById("top-actions-bar");
+      const sidebarNav = document.getElementById("admin-sidebar-nav");
+      if (tabsWrap) tabsWrap.classList.toggle("billing-locked-hide", Boolean(locked));
+      if (topActions) topActions.classList.toggle("billing-locked-hide", Boolean(locked));
+      if (sidebarNav) sidebarNav.classList.toggle("billing-locked-nav", Boolean(locked));
+    }
+
+    function stopBillingPoll() {
+      if (michellyBillingState.pollTimer) {
+        clearInterval(michellyBillingState.pollTimer);
+        michellyBillingState.pollTimer = null;
+        michellyBillingState.pollIntervalMs = 0;
+      }
+    }
+
+    function syncBillingPoll() {
+      const st = michellyBillingState.status;
+      const hasOpenPix = Boolean(st?.cycle?.showNotice && st?.asaas?.pendingPayment?.pixPayload);
+      const isLocked = Boolean(st?.cycle?.locked);
+      const desiredInterval = hasOpenPix ? 15000 : (isLocked ? 30000 : 0);
+
+      if (!desiredInterval) {
+        stopBillingPoll();
+        return;
+      }
+
+      if (michellyBillingState.pollTimer && michellyBillingState.pollIntervalMs === desiredInterval) {
+        return;
+      }
+
+      stopBillingPoll();
+      michellyBillingState.pollIntervalMs = desiredInterval;
+      michellyBillingState.pollTimer = setInterval(() => {
+        if (sessionStorage.getItem("MICHELLY_AUTH") !== "true") return;
+        fetchSalaoMichellyBillingStatus({ silent: true, fromPoll: true });
+      }, desiredInterval);
+    }
+
+    function isUserTypingInBillingForm() {
+      const active = document.activeElement;
+      if (!active) return false;
+      const form = document.getElementById("sm-billing-charge-form");
+      return Boolean(form && form.contains(active));
+    }
+
+    function toggleDevLockPreview() {
+      if (sessionStorage.getItem("IS_DEV") !== "true") return;
+      michellyBillingState.devBypassLock = !michellyBillingState.devBypassLock;
+      renderSalaoMichellyBillingNotice();
+      if (!isBillingEffectivelyLocked() && !michellyBillingState.dataLoaded) {
+        michellyBillingState.dataLoaded = true;
+        loadData(true);
+      }
+    }
+
+    function renderSalaoMichellyBillingNotice() {
+      const root = document.getElementById("saas-billing-notice-root");
+      if (!root) return;
+
+      const st = michellyBillingState.status;
+      if (!st || !st.cycle || !st.cycle.showNotice) {
+        root.classList.add("hidden");
+        root.innerHTML = "";
+        setAdminLockState(false);
+        stopBillingPoll();
+        if (sessionStorage.getItem("MICHELLY_AUTH") === "true" && !michellyBillingState.dataLoaded) {
+          michellyBillingState.dataLoaded = true;
+          loadData(true);
+        }
+        return;
+      }
+
+      const cycle = st.cycle;
+      const asaas = st.asaas || {};
+      const isLocked = Boolean(cycle.locked);
+      const isGrace = cycle.phase === "grace_period";
+      const isDev = sessionStorage.getItem("IS_DEV") === "true";
+      const effectivelyLocked = isBillingEffectivelyLocked();
+      const amountLabel = st.amountFormatted || asaas.pendingPayment?.amountFormatted || "R$ 200,00";
+      const pendingPayment = asaas.pendingPayment || null;
+
+      setAdminLockState(effectivelyLocked);
+      root.classList.remove("hidden");
+
+      const cardClass = isLocked
+        ? "saas-billing-card is-locked"
+        : (isGrace ? "saas-billing-card is-grace" : "saas-billing-card");
+
+      const badgeText = isLocked
+        ? "Acesso bloqueado · Pix pendente"
+        : isGrace
+          ? (cycle.graceDaysRemaining === 1
+            ? "Último dia antes do bloqueio"
+            : `Prazo extra: restam ${cycle.graceDaysRemaining} dias`)
+          : (cycle.phase === "due_today"
+            ? "Vence hoje · Dia 28"
+            : "Fechamento do mês · Vence dia 28");
+
+      const iconSymbol = isLocked ? "🔒" : (isGrace ? "⚠️" : "💳");
+      const safeInvoiceUrl = pendingPayment?.invoiceUrl && /^https?:\/\//i.test(pendingPayment.invoiceUrl)
+        ? pendingPayment.invoiceUrl
+        : "";
+
+      const headerToggleHtml = !isLocked
+        ? `<button type="button" onclick="toggleMichellyBillingExpanded()" class="saas-billing-toggle-btn">
+             <span>${michellyBillingState.expanded ? "Ocultar Pix ▲" : "Ver dados Pix ▼"}</span>
+           </button>`
+        : "";
+
+      const devPreviewBtnHtml = (isLocked && isDev)
+        ? `<button type="button" onclick="toggleDevLockPreview()" class="saas-billing-dev-btn">
+             ${michellyBillingState.devBypassLock ? "🛠️ Modo Dev: recolocar bloqueio" : "🛠️ Modo Dev: visualizar painel"}
+           </button>`
+        : "";
+
+      const errorHtml = michellyBillingState.errorMessage
+        ? `<div class="saas-billing-alert error">${escapeBillingHtml(michellyBillingState.errorMessage)}</div>`
+        : "";
+
+      const infoHtml = michellyBillingState.infoMessage
+        ? `<div class="saas-billing-alert info">${escapeBillingHtml(michellyBillingState.infoMessage)}</div>`
+        : "";
+
+      const publicNoticeHtml = isLocked
+        ? `<div class="saas-billing-public-note">
+             <strong>Site público pausado:</strong> enquanto esta mensalidade estiver pendente, os clientes visualizam a mensagem <em>"Voltamos em breve"</em> no site. Assim que o pagamento Pix for confirmado no Asaas, o painel administrativo e o site de agendamentos voltam ao normal automaticamente.
+           </div>`
+        : "";
+
+      let bodyContentHtml = "";
+      if (pendingPayment && pendingPayment.pixPayload) {
+        const qrHtml = pendingPayment.encodedImage
+          ? `<img src="data:image/png;base64,${escapeBillingHtml(pendingPayment.encodedImage)}" alt="QR Code Pix Asaas" />`
+          : `<div class="saas-billing-qr-placeholder">
+               <span style="font-size:28px;">📱</span>
+               <span>Use o código Pix Copia e Cola ao lado ou abra a fatura Asaas.</span>
+             </div>`;
+
+        bodyContentHtml = `
+          <div class="saas-billing-pix-grid">
+            <div class="saas-billing-qr-box">
+              ${qrHtml}
+              <span class="saas-billing-qr-caption">Escaneie com o app do seu banco</span>
+            </div>
+            <div class="saas-billing-pix-details">
+              <div class="saas-billing-pill">✓ Assinatura Mensal Recorrente · Asaas Pix (Liberação automática)</div>
+              <div class="saas-billing-meta" style="margin-top:0;">
+                <span><strong>Cobrança:</strong> <code>${escapeBillingHtml(pendingPayment.paymentId || "—")}</code></span>
+                <span><strong>Valor:</strong> ${escapeBillingHtml(pendingPayment.amountFormatted || amountLabel)}</span>
+                ${pendingPayment.dueDateBr ? `<span><strong>Vencimento fatura:</strong> ${escapeBillingHtml(pendingPayment.dueDateBr)}</span>` : ""}
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px;">Pix Copia e Cola (Asaas)</label>
+                <textarea id="sm-pix-payload" readonly rows="3" class="saas-billing-textarea">${escapeBillingHtml(pendingPayment.pixPayload)}</textarea>
+              </div>
+              <div class="saas-billing-actions">
+                <button type="button" onclick="copyMichellyPixPayload()" class="saas-billing-btn-pix">
+                  ${michellyBillingState.copiedPix ? "✓ Pix copiado!" : "📋 Copiar Pix Copia e Cola"}
+                </button>
+                <button type="button" onclick="checkMichellyBillingNow()" ${michellyBillingState.isChecking ? "disabled" : ""} class="saas-billing-btn-check">
+                  ${michellyBillingState.isChecking ? "⏳ Verificando no Asaas..." : "🛡️ Já paguei · verificar agora"}
+                </button>
+                ${safeInvoiceUrl ? `<a href="${escapeBillingHtml(safeInvoiceUrl)}" target="_blank" rel="noopener noreferrer" class="saas-billing-btn-link">Abrir fatura Asaas ↗</a>` : ""}
+              </div>
+              <p class="saas-billing-footnote">Assim que o banco confirmar o Pix, o Asaas avisa o sistema automaticamente e tanto o painel quanto o site público são liberados na hora.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        const cpfPlaceholder = asaas.cpfCnpjMasked
+          ? `Salvo: ${asaas.cpfCnpjMasked} (opcional alterar)`
+          : "Somente números (11 ou 14 dígitos)";
+
+        bodyContentHtml = `
+          <form id="sm-billing-charge-form" onsubmit="handleGenerateMichellyPix(event)" style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <h3 style="font-size:14px; font-weight:700; color:var(--ink); margin-bottom:4px;">Gerar Pix Automático (Asaas) · ${escapeBillingHtml(amountLabel)}/mês</h3>
+              <p style="font-size:12px; color:var(--muted); line-height:1.45;">
+                ${asaas.hasCpfCnpj
+                  ? `CPF/CNPJ já cadastrado (${escapeBillingHtml(asaas.cpfCnpjMasked)}). Clique abaixo para gerar o QR Code Pix desta mensalidade.`
+                  : "Informe seu CPF ou CNPJ uma única vez para ativar a cobrança recorrente via Pix no Asaas. A confirmação é automática em segundos."}
+              </p>
+            </div>
+            <div class="saas-billing-form-grid">
+              <div class="saas-billing-field">
+                <label for="sm-payer-name">Nome / Razão Social</label>
+                <input
+                  id="sm-payer-name"
+                  type="text"
+                  value="${escapeBillingHtml(michellyBillingState.payerName)}"
+                  oninput="michellyBillingState.payerName = this.value"
+                  placeholder="Salão Michelly"
+                  required
+                />
+              </div>
+              <div class="saas-billing-field">
+                <label for="sm-cpf-cnpj">CPF ou CNPJ ${asaas.hasCpfCnpj ? "(opcional)" : "*"}</label>
+                <input
+                  id="sm-cpf-cnpj"
+                  type="text"
+                  inputmode="numeric"
+                  value="${escapeBillingHtml(michellyBillingState.cpfCnpj)}"
+                  oninput="michellyBillingState.cpfCnpj = this.value"
+                  placeholder="${escapeBillingHtml(cpfPlaceholder)}"
+                  ${asaas.hasCpfCnpj ? "" : "required"}
+                />
+              </div>
+              <div class="saas-billing-field">
+                <label for="sm-mobile-phone">WhatsApp (opcional)</label>
+                <input
+                  id="sm-mobile-phone"
+                  type="tel"
+                  value="${escapeBillingHtml(michellyBillingState.mobilePhone)}"
+                  oninput="michellyBillingState.mobilePhone = this.value"
+                  placeholder="(12) 99999-9999"
+                />
+              </div>
+            </div>
+            <div class="saas-billing-actions">
+              <button type="submit" ${michellyBillingState.isGenerating ? "disabled" : ""} class="saas-billing-btn-pix">
+                ${michellyBillingState.isGenerating ? "⏳ Gerando Pix no Asaas..." : `💳 Gerar QR Code Pix (${escapeBillingHtml(amountLabel)})`}
+              </button>
+              <button type="button" onclick="checkMichellyBillingNow()" ${michellyBillingState.isChecking ? "disabled" : ""} class="saas-billing-btn-link">
+                ${michellyBillingState.isChecking ? "⏳ Verificando..." : "🔄 Já paguei · verificar agora"}
+              </button>
+            </div>
+            <p class="saas-billing-footnote">Pagamento processado com segurança via <strong>Asaas</strong>. Nos próximos meses, a cobrança Pix do dia 28 aparece automaticamente entre os dias 25 e 28, com 2 dias de prazo extra após o vencimento. Nenhum dado da agenda é perdido durante bloqueios.</p>
+          </form>
+        `;
+      }
+
+      const bodyHtml = (isLocked || michellyBillingState.expanded)
+        ? `<div class="saas-billing-body">${publicNoticeHtml}${errorHtml}${infoHtml}${bodyContentHtml}</div>`
+        : "";
+
+      root.innerHTML = `
+        <section class="${cardClass}" aria-label="Aviso mensal de pagamento Pix">
+          <div class="saas-billing-header">
+            <div class="saas-billing-header-main">
+              <div class="saas-billing-icon" aria-hidden="true">${iconSymbol}</div>
+              <div>
+                <div class="saas-billing-title-row">
+                  <h2 class="saas-billing-title">${escapeBillingHtml(cycle.headline)}</h2>
+                  <span class="saas-billing-badge">${escapeBillingHtml(badgeText)}</span>
+                </div>
+                <p class="saas-billing-message">${escapeBillingHtml(cycle.message)}</p>
+                <div class="saas-billing-meta">
+                  <span><strong>Valor mensal:</strong> ${escapeBillingHtml(amountLabel)}</span>
+                  <span><strong>Referência:</strong> ${escapeBillingHtml(cycle.cycleLabel)}</span>
+                  <span><strong>Vencimento:</strong> ${escapeBillingHtml(cycle.dueDateBr)}</span>
+                  ${!isLocked ? `<span><strong>Prazo máximo antes do bloqueio:</strong> ${escapeBillingHtml(cycle.graceEndsDateBr)}</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <div class="saas-billing-header-actions">
+              ${devPreviewBtnHtml}
+              ${headerToggleHtml}
+            </div>
+          </div>
+          ${bodyHtml}
+        </section>
+      `;
+
+      syncBillingPoll();
+    }
+
+    function toggleMichellyBillingExpanded() {
+      michellyBillingState.expanded = !michellyBillingState.expanded;
+      renderSalaoMichellyBillingNotice();
+    }
+
+    async function copyMichellyPixPayload() {
+      const payload = michellyBillingState.status?.asaas?.pendingPayment?.pixPayload;
+      if (!payload) return;
+      try {
+        await navigator.clipboard.writeText(payload);
+        michellyBillingState.copiedPix = true;
+        michellyBillingState.errorMessage = "";
+        renderSalaoMichellyBillingNotice();
+        setTimeout(() => {
+          michellyBillingState.copiedPix = false;
+          renderSalaoMichellyBillingNotice();
+        }, 2600);
+      } catch {
+        michellyBillingState.errorMessage = "Não foi possível copiar automaticamente. Selecione o código acima e copie manualmente.";
+        renderSalaoMichellyBillingNotice();
+      }
+    }
+
+    async function fetchSalaoMichellyBillingStatus(opts = {}) {
+      if (!opts.silent) {
+        michellyBillingState.isChecking = true;
+        if (michellyBillingState.status?.cycle?.showNotice) renderSalaoMichellyBillingNotice();
+      }
+      try {
+        const res = await fetch(`${SAAS_BILLING_API_BASE}/api/salao-michelly/billing-status`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({})
+        });
+        const payload = await res.json().catch(() => null);
+        if (res.ok && payload && payload.ok === true && payload.cycle) {
+          const wasLocked = Boolean(michellyBillingState.status?.cycle?.locked);
+          michellyBillingState.workerReachable = true;
+          michellyBillingState.status = payload;
+          if (payload.asaas?.payerName && !michellyBillingState.payerName) {
+            michellyBillingState.payerName = payload.asaas.payerName;
+          }
+          // Evita perder foco enquanto a usuária digita CPF/CNPJ durante polling silencioso
+          if (!(opts.fromPoll && isUserTypingInBillingForm() && Boolean(payload.cycle.locked) === wasLocked)) {
+            renderSalaoMichellyBillingNotice();
+          }
+          if (!isBillingEffectivelyLocked() && !michellyBillingState.dataLoaded) {
+            michellyBillingState.dataLoaded = true;
+            loadData(true);
+          }
+          return payload;
+        }
+        // Fail-closed: mantém bloqueado se o Worker ainda não responder com sucesso
+        return null;
+      } catch {
+        // Fail-closed: mantém o bloqueio padrão até o Worker confirmar pagamento
+        return null;
+      } finally {
+        michellyBillingState.isChecking = false;
+        if (!opts.silent && michellyBillingState.status?.cycle?.showNotice && !isUserTypingInBillingForm()) {
+          renderSalaoMichellyBillingNotice();
+        }
+      }
+    }
+
+    async function checkMichellyBillingNow() {
+      michellyBillingState.errorMessage = "";
+      michellyBillingState.infoMessage = "";
+      const updated = await fetchSalaoMichellyBillingStatus();
+      if (updated?.cycle?.paid || (updated?.cycle && !updated.cycle.locked && !updated.cycle.showNotice)) {
+        return;
+      }
+      if (!updated) {
+        michellyBillingState.errorMessage = "Não foi possível consultar o Asaas neste momento. O painel permanece bloqueado até a confirmação do pagamento. Tente novamente em instantes.";
+      } else {
+        michellyBillingState.infoMessage = "Pagamento ainda aguardando confirmação do Asaas. Se você acabou de fazer o Pix, aguarde alguns segundos e clique novamente.";
+      }
+      renderSalaoMichellyBillingNotice();
+    }
+
+    async function handleGenerateMichellyPix(event) {
+      event.preventDefault();
+      michellyBillingState.errorMessage = "";
+      michellyBillingState.infoMessage = "";
+      michellyBillingState.isGenerating = true;
+      renderSalaoMichellyBillingNotice();
+      try {
+        const res = await fetch(`${SAAS_BILLING_API_BASE}/api/salao-michelly/billing-charge`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            payerName: michellyBillingState.payerName.trim() || undefined,
+            cpfCnpj: michellyBillingState.cpfCnpj.trim() || undefined,
+            mobilePhone: michellyBillingState.mobilePhone.trim() || undefined
+          })
+        });
+        const payload = await res.json().catch(() => null);
+        if (!res.ok || !payload || payload.ok !== true || !payload.cycle) {
+          michellyBillingState.errorMessage = payload?.error?.message || "Não foi possível gerar o Pix no Asaas. Verifique os dados informados e tente novamente.";
+          return;
+        }
+        michellyBillingState.workerReachable = true;
+        michellyBillingState.status = payload;
+        if (payload.alreadyPaid || payload.cycle.paid) {
+          michellyBillingState.infoMessage = "Pagamento já confirmado no Asaas! Liberando painel e site...";
+        } else {
+          michellyBillingState.cpfCnpj = "";
+          michellyBillingState.infoMessage = "QR Code Pix gerado pelo Asaas! Assim que o banco confirmar o pagamento, o painel e o site serão liberados automaticamente.";
+        }
+      } catch {
+        michellyBillingState.errorMessage = "Falha de conexão com o serviço Asaas. Tente novamente em instantes.";
+      } finally {
+        michellyBillingState.isGenerating = false;
+        renderSalaoMichellyBillingNotice();
+      }
+    }
+
+    function onAdminAuthenticated() {
+      michellyBillingState.dataLoaded = false;
+      michellyBillingState.devBypassLock = false;
+      renderSalaoMichellyBillingNotice();
+      fetchSalaoMichellyBillingStatus({ silent: true });
+    }
+
+    function onAdminLogout() {
+      stopBillingPoll();
+      michellyBillingState.devBypassLock = false;
+      michellyBillingState.dataLoaded = false;
+      setAdminLockState(true);
+    }
+
+    /* =========================================================
        INICIALIZAÇÃO & INTERVALO DE 1 MINUTO
     ========================================================= */
     window.addEventListener("DOMContentLoaded", () => {
       updateEnvPill();
+      renderSalaoMichellyBillingNotice();
       checkAuth();
 
-      // Atualização automática a cada 1 minuto (60.000 ms)
+      // Atualização automática a cada 1 minuto (60.000 ms) apenas quando desbloqueado
       setInterval(() => {
-        if (sessionStorage.getItem("MICHELLY_AUTH") === "true") {
+        if (sessionStorage.getItem("MICHELLY_AUTH") === "true" && !isBillingEffectivelyLocked()) {
           loadData(false);
         }
       }, 60000);

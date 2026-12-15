@@ -2347,10 +2347,170 @@ textarea:focus-visible{
   }
 }
 
+/* =========================
+   VOLTAMOS EM BREVE (FAIL-CLOSED LOCK OVERLAY)
+========================= */
+body.site-paused-lock {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
+body.site-paused-lock > :not(#site-maintenance-overlay):not(script) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#site-maintenance-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(216, 162, 164, 0.16), transparent 48%),
+    radial-gradient(circle at 80% 85%, rgba(184, 120, 125, 0.12), transparent 42%),
+    #090606;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+#site-maintenance-overlay.is-unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.maintenance-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 44px 34px 36px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(27, 19, 21, 0.96), rgba(15, 9, 10, 0.98));
+  border: 1px solid rgba(216, 162, 164, 0.28);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.maintenance-logo {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  margin: 0 auto 22px;
+  display: block;
+}
+
+.maintenance-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(216, 162, 164, 0.12);
+  border: 1px solid rgba(216, 162, 164, 0.3);
+  color: var(--rose-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.maintenance-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose-light);
+  box-shadow: 0 0 10px rgba(240, 194, 191, 0.8);
+}
+
+.maintenance-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 7vw, 48px);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.maintenance-subtitle {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0 auto 26px;
+  max-width: 400px;
+}
+
+.maintenance-divider {
+  width: 64px;
+  height: 1px;
+  margin: 0 auto 22px;
+  background: linear-gradient(90deg, transparent, rgba(216, 162, 164, 0.55), transparent);
+}
+
+.maintenance-brand {
+  font-size: 12.5px;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.maintenance-admin-link {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 11.5px;
+  color: rgba(169, 157, 159, 0.65);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.maintenance-admin-link:hover {
+  color: var(--rose-light);
+}
+
+@media (max-width: 520px) {
+  .maintenance-card {
+    padding: 34px 22px 28px;
+    border-radius: 20px;
+  }
+
+  .maintenance-logo {
+    height: 58px;
+  }
+}
+
 </style>
 </head>
 
-<body>
+<body class="site-paused-lock">
+
+<!-- =========================
+     TELA TEMPORÁRIA — VOLTAMOS EM BREVE
+     Desbloqueia automaticamente assim que o Asaas confirmar o pagamento.
+========================= -->
+<div id="site-maintenance-overlay" role="dialog" aria-modal="true" aria-labelledby="maintenance-title">
+  <div class="maintenance-card">
+    <img
+      src="./Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png"
+      alt="Salão Michelly"
+      class="maintenance-logo"
+      onerror="this.style.display='none'"
+    >
+    <div class="maintenance-pill">
+      <span class="maintenance-dot" aria-hidden="true"></span>
+      <span>Aviso aos clientes</span>
+    </div>
+    <h1 id="maintenance-title" class="maintenance-title">Voltamos em breve</h1>
+    <p class="maintenance-subtitle">
+      Estamos realizando uma manutenção temporária no nosso sistema de agendamentos online.
+      Em breve voltaremos com tudo ao normal para continuar cuidando da sua beleza!
+    </p>
+    <div class="maintenance-divider" aria-hidden="true"></div>
+    <p class="maintenance-brand">Salão Michelly · São Sebastião – SP</p>
+    <a href="./admin.html" class="maintenance-admin-link">Área administrativa</a>
+  </div>
+</div>
 
 <!-- =========================
      HEADER
@@ -4700,12 +4860,78 @@ document.getElementById("currentYear")
 
 
 /* =========================================================
-   INITIALIZE
+   BLOQUEIO TEMPORÁRIO (VOLTAMOS EM BREVE) · LIBERAÇÃO AUTOMÁTICA ASAAS
+   Fail-closed: permanece exibindo "Voltamos em breve" até o Worker
+   confirmar que a mensalidade está em dia (locked: false).
 ========================================================= */
 
-carregarServicosAPI(); 
-renderDates();
-updateSummary();
+const SAAS_BILLING_API_BASE = "https://alansm-booking-api-production.alanpkmorais.workers.dev";
+let siteInitialized = false;
+let siteStatusPollTimer = null;
+
+function unlockPublicSite() {
+  const overlay = document.getElementById("site-maintenance-overlay");
+  document.body.classList.remove("site-paused-lock");
+  if (overlay) {
+    overlay.classList.add("is-unlocked");
+    setTimeout(() => {
+      if (overlay.parentNode) overlay.style.display = "none";
+    }, 380);
+  }
+  if (siteStatusPollTimer) {
+    clearInterval(siteStatusPollTimer);
+    siteStatusPollTimer = null;
+  }
+  if (!siteInitialized) {
+    siteInitialized = true;
+    carregarServicosAPI();
+    renderDates();
+    updateSummary();
+  }
+}
+
+async function queryPublicBillingLock() {
+  const endpoints = [
+    `${SAAS_BILLING_API_BASE}/api/salao-michelly/public-status`,
+    `${SAAS_BILLING_API_BASE}/api/salao-michelly/billing-status`
+  ];
+  for (const endpoint of endpoints) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
+      if (res.status === 404) continue;
+      const payload = await res.json().catch(() => null);
+      if (!res.ok || !payload || payload.ok !== true) return true;
+      if (typeof payload.locked === "boolean") return payload.locked;
+      if (payload.cycle && typeof payload.cycle.locked === "boolean") return payload.cycle.locked;
+      return true;
+    } catch {
+      return true;
+    }
+  }
+  return true;
+}
+
+async function checkPublicSiteAvailability() {
+  const isLocked = await queryPublicBillingLock();
+  if (isLocked === false) {
+    unlockPublicSite();
+  }
+}
+
+checkPublicSiteAvailability();
+siteStatusPollTimer = setInterval(() => {
+  if (!siteInitialized) checkPublicSiteAvailability();
+}, 30000);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && !siteInitialized) {
+    checkPublicSiteAvailability();
+  }
+});
 
 </script>
 
