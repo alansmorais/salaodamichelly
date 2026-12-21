@@ -3144,7 +3144,7 @@
 
       const publicNoticeHtml = isLocked
         ? `<div class="saas-billing-public-note">
-             <strong>Site público pausado:</strong> enquanto esta mensalidade estiver pendente, os clientes visualizam a mensagem <em>"Voltamos em breve"</em> no site. Assim que o pagamento Pix for confirmado no Asaas, o painel administrativo e o site de agendamentos voltam ao normal automaticamente.
+             <strong>Pagamento único para ambos os sites (${escapeBillingHtml(amountLabel)}):</strong> enquanto esta mensalidade estiver pendente, os clientes visualizam <em>"Voltamos em breve"</em> no <strong>Salão Michelly</strong> e no <strong>Litoral em Movimento</strong>. Assim que o pagamento Pix for confirmado no Asaas (por qualquer um dos dois painéis), <strong>ambos os sites e painéis</strong> voltam ao normal automaticamente.
            </div>`
         : "";
 
